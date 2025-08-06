@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container my-5">
+    <h1 class="text-center mb-4">Nuestros Productos</h1>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="producto : ${productos}">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${producto.nombre}">Nombre</h5>
+                    <p class="card-text fw-bold text-success" th:text="'$' + ${producto.precio}">Precio</p>
+                    <p class="card-text">
+                        <small class="text-muted">Stock: <span th:text="${producto.stock}">0</span></small>
+                    </p>
+
+                    <form th:action="@{/productos/agregar/{id}(id=${producto.id})}" method="post">
+                        <button class="btn btn-primary w-100" type="submit">
+                            🛒 Agregar al carrito
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/carrito" class="btn btn-warning btn-lg">
+            Ver Carrito 🛒
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
