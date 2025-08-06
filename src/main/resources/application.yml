@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: OauthApp
+  datasource:
+    url: jdbc:mysql://localhost:3306/users_db
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${API_GOOGLE_ID}
+            client-secret: ${API_GOOGLE_SECRET}
